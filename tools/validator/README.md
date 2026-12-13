@@ -1,8 +1,8 @@
 # OmnisStream Reference Validator
 
-This is a tiny, boring, reference validator for `omnisstream-spec`.
-
-It is intentionally minimal and is **not** a production implementation.
+This reference implementation checks OmnisStream manifests against local payloads.
+It requires Python 3.11 or newer. The checked-in protobuf bindings require
+`protobuf>=6.30.2`.
 
 ## Install (recommended: virtualenv)
 
@@ -44,3 +44,19 @@ omnisstream-validate path/to/manifest.json --base-dir path/to/vector-dir
 ```bash
 python -m unittest discover -s tools/validator/tests
 ```
+
+## Release checks
+
+Run these commands from the repository root with an empty output directory.
+The build creates a source archive and builds the wheel from that archive.
+
+```bash
+python -m pip install build
+python -m build --outdir dist tools/validator
+python tools/validator/check_release.py dist
+```
+
+Keep the validator's `LICENSE` and `NOTICE` copies identical to the repository
+originals. When regenerating the protobuf bindings, update the runtime minimum
+in `pyproject.toml` and test the wheel with that version and the latest release.
+The check verifies both packages' metadata and bundled license files.
